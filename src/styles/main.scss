@@ -1,0 +1,120 @@
+@import "./_variables";
+@import "./_mixins";
+
+.login-page {
+  min-height: 100vh;
+  background: $bg-dark;
+  @include flex-center;
+  padding: 16px;
+
+  &__card {
+    background: $card-bg;
+    padding: 24px;
+    border-radius: $border-radius;
+    width: 100%;
+    max-width: 400px;
+
+    h3 {
+      color: $text-light;
+      text-align: center;
+    }
+  }
+
+  @include mobile {
+    &__card {
+      padding: 16px;
+    }
+  }
+}
+
+.dashboard-page {
+  min-height: 100vh;
+  background: $bg-dark;
+  padding: 24px;
+  color: $text-light;
+
+  @include mobile {
+    padding: 16px;
+  }
+
+  .dashboard-title {
+    color: $text-light;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 16px;
+  }
+
+  .user-info {
+    background: $card-bg;
+    padding: 16px;
+    border-radius: $border-radius;
+    margin-bottom: 24px;
+    color: $text-light;
+
+    &__row {
+      margin-bottom: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+
+      strong {
+        color: $text-light;
+      }
+    }
+  }
+
+  .dashboard-table {
+    .ant-table-wrapper {
+      background: $card-bg;
+      border-radius: $border-radius;
+      padding: 8px;
+
+      .ant-table-thead > tr > th {
+        background: $bg-dark;
+        color: $text-light;
+        font-weight: bold;
+      }
+
+      .ant-table-tbody > tr > td {
+        color: $text-dark;
+        transition: color 0.2s;
+      }
+
+      .ant-table-tbody > tr:hover > td {
+        background: $hover-bg;
+        color: $text-light;
+      }
+
+      .ant-table-placeholder {
+        color: $text-light;
+      }
+    }
+
+    .ant-pagination {
+      .ant-pagination-item a,
+      .ant-pagination-prev a,
+      .ant-pagination-next a {
+        color: $text-dark;
+      }
+
+      .ant-pagination-item:hover:not(.ant-pagination-item-active) a,
+      .ant-pagination-prev:hover a,
+      .ant-pagination-next:hover a {
+        color: $text-light;
+      }
+
+      .ant-pagination-item-active a {
+        color: $text-dark;
+      }
+
+      .ant-pagination-item-active:hover a {
+        color: $text-dark;
+      }
+
+      .ant-pagination-prev svg,
+      .ant-pagination-next svg {
+        fill: $text-light;
+      }
+    }
+  }
+}
